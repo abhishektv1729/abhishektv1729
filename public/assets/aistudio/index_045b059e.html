@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="e02vLMnZ_JK2zDv8ncislfDUsbcQgaqdb8NzSHI5ONA" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhishek TV, electronics and mathematics</title>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--soft:#475569;--line:#dbe3ee;--mark:#1d4ed8;--board:#0f1f3d;--gold:#93c5fd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1120;--card:#131c31;--ink:#e2e8f0;--soft:#94a3b8;--line:#26344f;--mark:#93c5fd;--board:#16284d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1120;--card:#131c31;--ink:#e2e8f0;--soft:#94a3b8;--line:#26344f;--mark:#93c5fd;--board:#16284d}
+:root[data-theme=light]{color-scheme:light}
+nav button{margin-left:auto;background:none;color:#f4f7f5;border:1px solid var(--gold);border-radius:4px;font:inherit;padding:.1rem .7rem;cursor:pointer}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+header{background-color:var(--board);color:#f4f7f5;background-image:radial-gradient(#ffffff1c 1.5px,transparent 2px);background-size:22px 22px;border-bottom:4px solid var(--gold);padding:1.25rem 1.25rem 3rem}
+header>*,main{max-width:58rem;margin-inline:auto}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.9rem;padding-inline:max(1.25rem,calc((100% - 58rem)/2))}
+nav a{color:#f4f7f5}
+header a{color:#f4f7f5;text-decoration:none}
+nav a:hover{color:var(--gold)}
+h1,h2{font-family:"STIX Two Text",Georgia,serif}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);margin-block:0 .5rem;line-height:1.05}
+header p{max-width:58rem;margin-inline:auto;margin-block:.5rem}
+header .links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.links a{border:1px solid var(--gold);border-radius:4px;padding:.4rem 1rem}
+.links a:first-child,.links a:hover{background:var(--gold);color:#0f172a}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{padding:1rem 1.25rem 4rem}
+h2{font-size:1.7rem;margin:3rem 0 1rem}
+h2::before{content:"";display:inline-block;width:.6rem;height:.6rem;border:3px solid var(--gold);border-radius:50%;margin-right:.6rem}
+h3{font-size:1rem;line-height:1.4;margin:0 0 .4rem}
+p{margin:.3rem 0}
+a{color:var(--mark)}
+.soft{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.grid div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--mark);padding:1.1rem}
+sub,sup{line-height:0}
+nav{position:sticky;top:0;background:var(--board);padding-block:.75rem;z-index:2}
+nav a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
+h2[id]{scroll-margin-top:3.5rem}
+header{position:relative;isolation:isolate}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:3}
+#find,.btn{font:inherit;padding:.4rem .8rem;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+#find{width:100%;box-sizing:border-box;margin-top:2rem}
+.btn{cursor:pointer}
+#up{position:fixed;right:1rem;bottom:1rem}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+header h1,header p{animation:rise .7s both}
+header p{animation-delay:.15s}
+header p.links{animation-delay:.3s}
+.grid>div,.links a{transition:transform .2s,box-shadow .2s}
+.grid>div:hover{transform:translateY(-6px);box-shadow:0 10px 24px #0f172a26}
+.links a:hover{transform:translateY(-3px)}
+.show{animation:rise .6s both}
+h2::before{transition:transform .4s}
+h2:hover::before{transform:scale(1.4)}
+}
+#float{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#float span{position:absolute;bottom:-4rem;color:var(--mark);opacity:.13;font-family:"STIX Two Text",serif;animation:float linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#float{display:none}}
+@media(max-width:600px){#float span:nth-child(n+25){display:none}}
+nav{align-items:center;gap:.4rem;background:color-mix(in srgb,var(--board) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold);box-shadow:0 6px 18px #0f172a40}
+nav a{padding:.25rem .8rem;border:1px solid transparent;border-radius:99px;transition:background .2s,border-color .2s}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);color:#fff;text-decoration:none}
+nav a[aria-current]{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+nav button{border-radius:99px}
+nav a{text-decoration:none}
+nav #menu{margin:0}
+nav.closed a,nav.closed #theme{display:none}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* modern refresh */
+body{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.025em}
+h1{font-size:clamp(3rem,11vw,6rem);font-weight:800;letter-spacing:-.045em}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;margin-top:4.5rem}
+h2::before{width:1.5rem;height:.35rem;border:0;border-radius:99px;background:var(--mark);vertical-align:middle}
+h3{font-size:1.1rem;font-weight:600}
+header{padding-block:3.5rem 4.5rem;border-bottom:0;background-image:none}
+header p:not(.links){font-size:1.2rem;max-width:58rem;text-wrap:pretty;color:#cbd8f0}
+.links a{border-radius:99px;padding:.6rem 1.3rem;font-weight:600;border-color:#ffffff4d}
+.links a:first-child{border-color:var(--gold)}
+.grid div{border-radius:18px;border-width:1px;padding:1.5rem}
+.grid>div:hover{border-color:var(--mark)}
+main>ul{list-style:none;padding:0}
+main>ul li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.2rem;margin-bottom:.7rem}
+main>ul a{text-decoration:none;font-weight:600}
+main>ul a:hover{text-decoration:underline}
+#find,.btn{border-radius:99px;padding:.65rem 1.2rem}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+header a:focus-visible,nav :focus-visible{outline-color:var(--gold)}
+</style>
+<meta name="description" content="Abhishek TV: electronics, machine learning and special functions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abhishek TV, electronics and mathematics">
+<meta property="og:description" content="Derive. Design. Debug.">
+<meta property="og:url" content="https://abhishektv1729.github.io/">
+<meta property="og:image" content="https://abhishektv1729.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1f3d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2393c5fd'%3EATV%3C/text%3E%3C/svg%3E">
+<style>.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem;margin-bottom:1rem}</style>
+<style>
+#blogpage{display:none}
+body.blog header,body.blog main>:not(#blogpage):not(#up){display:none}
+body.blog #blogpage{display:block;min-height:80vh}
+#blogpage h2{border-top:0;margin-top:1rem}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>.eq{overflow-x:auto;overflow-y:hidden}</style>
+<style>
+/* circuit trace */
+main{position:relative;--cu:#c8742f}
+body:not(.blog) main{padding-left:4rem}
+main>h2::before,section:not(#blogpage)>h2::before{display:none}
+#pcb,#pcb i{position:absolute;left:1.5rem;top:0;width:3px}
+#pcb{bottom:0;background:var(--line)}
+#pcb i{left:0;height:0;background:var(--cu);box-shadow:0 0 8px var(--cu)}
+#pcb b{position:absolute;left:-14px;width:31px;height:31px;box-sizing:border-box;border:2px solid var(--line);border-radius:7px;background:var(--bg);color:var(--soft);display:grid;place-items:center;transition:.3s}
+#pcb b.on{border-color:var(--cu);color:var(--cu);box-shadow:0 0 14px var(--cu)}
+#pcb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+body.blog #pcb{display:none}
+@media(max-width:600px){body:not(.blog) main{padding-left:2.6rem}#pcb{left:.9rem}#pcb b{left:-9px;width:21px;height:21px}#pcb svg{width:15px;height:15px}}
+</style>
+</head>
+<body>
+<nav>
+<button id="menu" type="button" aria-expanded="true" aria-label="Show or hide menu">☰</button><a href="#about">About</a><a href="#research">Research</a><a href="#hardware">Hardware</a><a href="#software">Software</a><a href="#skills">Skills</a><a href="#blog">Blog</a><a href="#contact">Contact</a><button id="theme" type="button">Light / dark</button></nav>
+<div id="bar"></div>
+<div id="float" aria-hidden="true"></div>
+<header>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<h1>Abhishek TV</h1>
+<p><strong>Derive. Design. Debug.</strong><br>Electronics and Communication Engineering undergraduate at the College of Engineering Trivandrum.</p>
+<p class="links"><a href="CV%20(2).pdf" download>Download CV</a> <a href="https://github.com/Abhishektv1729">GitHub</a> <a href="https://orcid.org/0009-0006-2159-8584">ORCID</a> <a href="https://www.linkedin.com/in/abhishek-tv-b048b9372">LinkedIn</a> <a href="mailto:abhishektv1729@gmail.com">Email me</a></p>
+</header>
+<main>
+<h2 id="about">About</h2>
+<p>I am a second-year Electronics and Communication Engineering undergraduate at the College of Engineering Trivandrum, Kerala, whose interests span the continuous and the discrete: the analysis of special functions on one side, and the design of digital and embedded hardware on the other.</p>
+<p>My mathematical work, pursued out of curiosity, centres on parametric integral methods, differentiation under the integral sign and k-deformations of classical functions, including the Gamma, Mittag-Leffler and Bessel families. It extends to operator-valued integrals and questions of boundedness, compactness and Schatten-class behaviour.</p>
+<p>In engineering, I work from schematic to software: PCB layout in KiCad, parameterized Verilog, syndrome-guided transformer decoding for error-correcting codes, language model fine-tuning and real-time computer vision.</p>
+
+<h2 id="research">Research</h2>
+<h3>Parametric Integral Symmetry and the Analytical Derivation of the k-Legendre Duplication Identity</h3>
+<p class="soft">International Journal of Scientific Research in Mathematical and Statistical Sciences, 13(5), 1–12, October 2026. <a href="https://ijsrmss.isroset.org/index.php/j/article/view/719">Read the paper</a> · <a href="https://doi.org/10.5281/zenodo.20681271">Read the preprint</a> <button class="btn" id="cite" type="button">Cite (copy BibTeX)</button></p>
+<pre id="bib" hidden style="overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem">@article{abhishek2026klegendre,
+  author  = {TV, Abhishek},
+  title   = {Parametric Integral Symmetry and the Analytical Derivation of the {k-Legendre} Duplication Identity},
+  journal = {International Journal of Scientific Research in Mathematical and Statistical Sciences},
+  volume  = {13},
+  number  = {5},
+  pages   = {1--12},
+  month   = oct,
+  year    = {2026},
+  url     = {https://ijsrmss.isroset.org/index.php/j/article/view/719}
+}</pre>
+<h3>Preprints and manuscripts</h3>
+<ul>
+<li><a href="https://www.researchgate.net/publication/419736824_OPERATOR-VALUED_-WARPED_-_AND_-INTEGRALS_BOUNDEDNESS_COMPACTNESS_AND_SCHATTEN_ESTIMATES">Operator-Valued ψ-Warped k- and q-Integrals: Boundedness, Compactness and Schatten Estimates</a></li>
+<li><a href="https://www.researchgate.net/publication/407289091_On_a_Fully_Unified_k-Space_Extension_of_Ramanujan's_Master_Theorem_with_Applications_to_Fractional_Special_Functions">On a Fully Unified k-Space Extension of Ramanujan’s Master Theorem with Applications to Fractional Special Functions</a></li>
+<li><a href="https://www.researchgate.net/publication/407253532_Analytical_Properties_of_a_k-Mittag-Leffler_Function_Generated_by_the_k-Gamma_Function">Analytical Properties of a k-Mittag-Leffler Function Generated by the k-Gamma Function</a></li>
+<li>On the Mellin–Barnes Representation and Closed-Form Definite Integral Evaluation of Generalized k-Bessel Functions (manuscript)</li>
+</ul>
+
+<input id="find" type="search" placeholder="Search projects, e.g. PCB or PyTorch" aria-label="Search projects">
+<p id="none" role="status"></p>
+<h2 id="hardware">Hardware</h2>
+<div class="grid">
+<div><h3>Verilog CORDIC core</h3><p>A parameterized design for FPGA implementation. CORDIC computes functions such as sine and cosine using shifts and additions, which suits hardware well.</p></div>
+<div><h3>Circuit boards</h3><p><a href="https://github.com/Abhishektv1729/12V-AC-DC-Converter">12 V AC–DC converter</a>, <a href="https://github.com/Abhishektv1729/USB-to-UART-Converter">USB-to-UART converter</a>, a DHT11 temperature sensor board and an L298N motor driver.</p></div>
+<div><h3>Breadboard digital counter</h3><p>Cascaded stages using 555, 7473, 7490 and 7447 ICs with a 7-segment display.</p></div>
+</div>
+
+<div id="cordic" style="margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem">
+<h3>Try CORDIC</h3><p>Pick an angle and a number of steps. Each step turns the arrow by a smaller angle, using shifts and additions in hardware.</p>
+<p><label>Angle <input id="ca" type="range" min="-90" max="90" value="37"></label> <label>Steps <input id="cn" type="range" min="1" max="16" value="6"></label></p>
+<svg id="cs" viewBox="-10 -120 140 240" style="width:100%;max-height:18rem" aria-hidden="true"></svg>
+<p id="co" role="status"></p></div>
+<h2 id="software">Software and machine learning</h2>
+<div class="grid">
+<div><h3>Error Correction Code Transformer</h3><p>Syndrome-guided decoding experiments on (7,4) and (15,11) Hamming codes, in PyTorch.</p><p><a href="https://github.com/Abhishektv1729/ECCT-for-7-4-hamming-code">View on GitHub</a></p></div>
+<div><h3>Mathlete</h3><p>A maths practice and problem-solving app that uses the Groq API.</p><p><a href="https://abhishektv1729.github.io/Mathlete/">Visit website</a> · <a href="https://github.com/Abhishektv1729/Mathlete">View on GitHub</a></p></div>
+<div><h3>Computer vision</h3><p>Multi-object tracking with RF-DETR and ByteTrack, plus a gesture-controlled volume knob and mouse.</p></div>
+<div><h3>LLM fine-tuning</h3><p>LoRA fine-tuning of SmolLM2-360M on maths prompts, and GPT-2 Large workflows in nanoGPT.</p><p><a href="https://github.com/Abhishektv1729/smollm2-360m-math-lora">SmolLM2 LoRA code</a> · <a href="https://github.com/Abhishektv1729/NanoGPT">nanoGPT code</a></p></div>
+</div>
+
+<h2 id="skills">Skills</h2>
+<p><b>Languages:</b> Verilog, C, Python, MATLAB, Bash, LaTeX</p>
+<p><b>PCB design:</b> KiCad, Altium Designer, Eagle CAD</p>
+<p><b>Simulation and embedded:</b> LTspice, Proteus, Logisim Evolution, STM32CubeIDE</p>
+<p><b>Libraries and tools:</b> PyTorch, OpenCV, MediaPipe, PyAutoGUI, Pandas, Matplotlib, Git</p>
+
+<h2>Education</h2>
+<p>B.Tech in Electronics and Communication Engineering, College of Engineering Trivandrum (APJ Abdul Kalam Technological University), 2025–2029.</p>
+
+<section id="blogpage">
+<h2 id="blog">Blog</h2>
+<!-- NEW POST: copy from <article class="post"> to </article>, paste it just below this comment, then change the title, date and text. -->
+<article class="post">
+<h3>Operator-valued warped integrals: a first look</h3>
+<p class="soft">27 July 2026</p>
+<p>A warped integral measures distance through an increasing function \(\psi\) with a positive derivative. For \(\alpha,k>0\), define the weight on \(a<s<t\) by</p>
+<p class="eq">\[w(s)=\frac{\psi'(s)\,\big(\psi(t)-\psi(s)\big)^{\alpha/k-1}}{k\,\Gamma_k(\alpha)}\]</p>
+<p>Now let the integrand \(K(s)\) be a bounded operator on a Hilbert space, and set \(T=\int_a^t w(s)K(s)\,ds\), understood as a Bochner integral when \(w\lVert K\rVert\) is integrable and \(K\) is strongly measurable in operator norm.</p>
+<p><b>Boundedness.</b> The triangle inequality gives \(\lVert T\rVert\le\int w(s)\lVert K(s)\rVert\,ds\). If \(\lVert K(s)\rVert\le M\), then</p>
+<p class="eq">\[\lVert T\rVert\le\frac{M\,(\psi(t)-\psi(a))^{\alpha/k}}{\Gamma_k(\alpha+k)}\]</p>
+<p><b>Compactness.</b> If almost every \(K(s)\) is compact, then \(T\) is compact, because compact operators form a closed subspace in operator norm.</p>
+<p><b>Schatten classes.</b> For \(p\ge1\), if \(K\) is Bochner integrable with respect to \(w\) into \(S_p\), then</p>
+<p class="eq">\[\lVert T\rVert_p\le\int w(s)\lVert K(s)\rVert_p\,ds\]</p>
+<p style="overflow-x:auto">The constant in the bound comes from one substitution, \(u=\psi(t)-\psi(s)\):</p>
+<p class="eq">\[\int_{a}^{t} w(s)\,ds=\frac{(\psi(t)-\psi(a))^{\alpha/k}}{\alpha\,\Gamma_k(\alpha)}=\frac{(\psi(t)-\psi(a))^{\alpha/k}}{\Gamma_k(\alpha+k)}\]</p>
+<h4>Why they fascinate me</h4>
+<p>What draws me in is that one definition joins two worlds. The warping function and the parameter \(k\) are things I can play with like ordinary calculus, yet the object being integrated is an operator.</p>
+<p>That raises a question I enjoy: which properties of the pieces survive the integration? A familiar estimate, the triangle inequality, goes surprisingly far, and finding where such simple tools stop being enough is what keeps me curious.</p>
+<p class="soft"><em>When numbers give way to operators, we learn what our inequalities were really about.</em></p>
+</article>
+<article class="post">
+<h3>k-Bessel functions and Mellin–Barnes integrals</h3>
+<p class="soft">10 April 2026</p>
+<p>One k-Bessel function is</p>
+<p class="eq">\[J_{k,\nu}(x)=\sum_{n=0}^{\infty}\frac{(-1)^n\,(x/2)^{2n+\nu/k}}{\Gamma_k(nk+\nu+k)\,n!}\]</p>
+<p>With \(\mu=\nu/k\) it equals \(k^{-\mu/2}J_\mu(x/\sqrt{k})\).</p>
+<p>A Mellin–Barnes integral writes a series as a contour integral of Gamma functions. For \(x,\mu>0\),</p>
+<p class="eq">\[J_\mu(x)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{\Gamma(-s)}{\Gamma(\mu+s+1)}\left(\frac x2\right)^{\mu+2s}ds\]</p>
+<p>with \(-\mu/2<c<0\).</p>
+<p style="overflow-x:auto">Closing the contour around the poles of \(\Gamma(-s)\) recovers the series term by term.</p>
+<p style="overflow-x:auto">The connection rests on a single identity:</p>
+<p class="eq">\[\Gamma_k(nk+\nu+k)=k^{n+\mu}\,\Gamma(n+\mu+1)\]</p>
+<p style="overflow-x:auto">Putting it into the series and gathering the powers of k gives the classical Bessel series at \(x/\sqrt{k}\).</p>
+<h4>What prompted me to look at it this way</h4>
+<p style="overflow-x:auto">Series are good for computing terms, but contour integrals show structure. I wanted to move between the two and see which view makes an integral easier to evaluate.</p>
+<p class="soft"><em>A series counts term by term; a contour sees them all at once.</em></p>
+</article>
+<article class="post">
+<h3>A k-Mittag-Leffler function</h3>
+<p class="soft">23 February 2026</p>
+<p>The Mittag-Leffler function extends the exponential. One k-version replaces \(\Gamma\) by \(\Gamma_k\), with \(\alpha,\beta,k>0\):</p>
+<p class="eq">\[E(z)=\sum_{n=0}^{\infty}\frac{z^n}{\Gamma_k(\alpha n+\beta)}\]</p>
+<p>The scaling relation shows how it connects to the classical two-parameter function:</p>
+<p class="eq">\[E(z)=k^{1-\beta/k}\,E_{\alpha/k,\,\beta/k}\!\left(k^{-\alpha/k}z\right)\]</p>
+<p style="overflow-x:auto">The proof is one line of bookkeeping. Each denominator is</p>
+<p class="eq">\[\Gamma_k(\alpha n+\beta)=k^{(\alpha n+\beta)/k-1}\,\Gamma\!\left(\tfrac{\alpha}{k}n+\tfrac{\beta}{k}\right)\]</p>
+<p style="overflow-x:auto">and collecting the powers of k inside the series gives the relation above.</p>
+<h4>What prompted me to look at it this way</h4>
+<p style="overflow-x:auto">A new symbol can hide a familiar object. I wanted to see exactly what the parameter \(k\) changes, so that known results could be carried across with care.</p>
+<p class="soft"><em>A new function is sometimes an old friend seen at a different scale.</em></p>
+</article>
+<article class="post">
+<h3>How CORDIC finds sine and cosine</h3>
+<p class="soft">20 January 2026</p>
+<p>CORDIC rotates a vector towards a target angle in smaller and smaller steps. Step \(i\) turns it by \(\arctan(2^{-i})\), either forwards or backwards.</p>
+<p>Those angles are chosen so that each rotation needs only additions and bit shifts. The steps also stretch the vector by a known factor, about 1.647, which is corrected once by scaling the starting value.</p>
+<p>After enough steps, the two coordinates are the cosine and sine of the angle. <a href="#cordic">Try the demo</a>.</p>
+</article>
+<article class="post">
+<h3>Ramanujan’s Master Theorem in k-space</h3>
+<p class="soft">12 December 2025</p>
+<p>The classical theorem reads a Mellin transform straight from a series. If</p>
+<p class="eq">\[f(x)=\sum_{n=0}^{\infty}\varphi(n)\frac{(-x)^n}{n!},\]</p>
+<p>then, under suitable growth conditions,</p>
+<p class="eq">\[\int_0^\infty x^{s-1}f(x)\,dx=\Gamma(s)\,\varphi(-s).\]</p>
+<p>A simple substitution, \(u=x^k/k\), carries it into k-space:</p>
+<p class="eq">\[\int_0^\infty x^{s-1}f\!\left(\frac{x^k}{k}\right)dx=\Gamma_k(s)\,\varphi\!\left(-\frac sk\right)\]</p>
+<p style="overflow-x:auto">Taking \(\varphi=1\) gives the integral that defines the k-Gamma function, a pleasant check.</p>
+<p style="overflow-x:auto">Here is the step in full. Since \(dx/x=du/(ku)\), the integral becomes</p>
+<p class="eq">\[k^{s/k-1}\int_0^\infty u^{s/k-1}f(u)\,du=k^{s/k-1}\,\Gamma\!\left(\tfrac sk\right)\varphi\!\left(-\tfrac sk\right)=\Gamma_k(s)\,\varphi\!\left(-\tfrac sk\right)\]</p>
+<h4>What prompted me to look at it this way</h4>
+<p style="overflow-x:auto">I wanted to know how much of Ramanujan’s theorem is new work in k-space and how much is the old theorem seen at another scale. One substitution made the connection visible.</p>
+<p class="soft"><em>A few coefficients can remember an entire integral.</em></p>
+</article>
+<article class="post">
+<h3>The k-Legendre duplication formula</h3>
+<p class="soft">17 October 2025</p>
+<p>Legendre’s duplication formula links the Gamma function at \(z\) and \(z+\tfrac12\) with its value at \(2z\):</p>
+<p class="eq">\[\Gamma(z)\,\Gamma\!\left(z+\tfrac12\right)=2^{1-2z}\sqrt{\pi}\,\Gamma(2z)\]</p>
+<p>The k-Gamma function stretches the classical one. For \(k>0\) it satisfies \(\Gamma_k(x)=k^{x/k-1}\,\Gamma(x/k)\), so that \(\Gamma_k(x+k)=x\,\Gamma_k(x)\).</p>
+<p>Here is the route through the k-Beta integral. Write \(z=x/k\) and start from</p>
+<p class="eq">\[B_k(x,x)=\frac1k\int_0^1 t^{z-1}(1-t)^{z-1}\,dt\]</p>
+<p>The integrand is symmetric about \(t=\tfrac12\), so set \(t=(1+u)/2\). The result is even in u, and \(v=u^2\) turns it into an Euler Beta function:</p>
+<p class="eq">\[B_k(x,x)=\frac1k\,2^{1-2z}\,B\!\left(z,\tfrac12\right)\]</p>
+<p>Rewriting both sides with Gamma functions, using the scaling relation above, gives for \(x>0\)</p>
+<p class="eq">\[\Gamma_k(x)\,\Gamma_k\!\left(x+\tfrac k2\right)=2^{1-2x/k}\sqrt{\frac{\pi}{k}}\,\Gamma_k(2x)\]</p>
+<h4>What prompted me to derive it this way</h4>
+<p>The identity is not new, but the derivations I knew of went through limit formulae for the Pochhammer k-symbol, with related properties obtained from functional characterizations. I wanted a proof I could follow line by line.</p>
+<p>The symmetry of the integral offered exactly that: one shift, one scaling and a familiar Beta function.</p>
+<p>A theorem is true once, but it can be understood many times. The identity says that two sides are equal; a proof says why. Here the parameter \(k\) stretches the functions, yet the symmetry of the integral about its midpoint survives. What stays unchanged under change is often where the mathematics lives.</p>
+</article>
+</section>
+
+<h2 id="contact">Contact</h2>
+<p>LinkedIn: <a href="https://www.linkedin.com/in/abhishek-tv-b048b9372">abhishek-tv-b048b9372</a></p>
+<p>Email: <a href="mailto:abhishektv1729@gmail.com">abhishektv1729@gmail.com</a> <button class="btn" id="copy" type="button">Copy email</button></p>
+<button class="btn" id="up" type="button" hidden aria-label="Back to top" title="Back to top">↑</button>
+</main>
+<script>
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+document.getElementById('theme').onclick=()=>{
+const dark=root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+root.dataset.theme=dark?'light':'dark';
+try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.toggleAttribute('aria-current',a.hash=='#'+e.target.id))}),{rootMargin:'0px 0px -70% 0px'});
+document.querySelectorAll('h2[id]').forEach(h=>io.observe(h));
+</script>
+<script>
+(()=>{const c=document.getElementById('bg'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),u:(Math.random()-.5)/1500,v:(Math.random()-.5)/1500}));
+function frame(){const w=c.width=c.clientWidth,h=c.height=c.clientHeight;g.fillStyle=g.strokeStyle='#93c5fd';
+P.forEach((p,i)=>{p.x=(p.x+p.u+1)%1;p.y=(p.y+p.v+1)%1;g.globalAlpha=.6;g.beginPath();g.arc(p.x*w,p.y*h,2,0,7);g.fill();
+P.slice(i+1).forEach(q=>{const d=Math.hypot((p.x-q.x)*w,(p.y-q.y)*h);if(d<130){g.globalAlpha=.35*(1-d/130);g.beginPath();g.moveTo(p.x*w,p.y*h);g.lineTo(q.x*w,q.y*h);g.stroke()}})});
+if(!still)requestAnimationFrame(frame)}
+frame()})();
+</script>
+<script>
+const $=i=>document.getElementById(i);
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('bar').style.width=(m?scrollY/m*100:0)+'%';$('up').hidden=scrollY<500});
+$('up').onclick=()=>scrollTo({top:0});
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('abhishektv1729@gmail.com');b.textContent='Copied'}catch(x){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy email',2000)};
+$('find').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+document.querySelectorAll('.grid>div').forEach(d=>{const ok=d.textContent.toLowerCase().includes(q);d.style.display=ok?'':'none';n+=ok});
+$('none').textContent=n?'':'No projects match that search.'};
+</script>
+<script>
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');seen.unobserve(e.target);
+e.target.addEventListener('animationend',()=>e.target.classList.remove('show'),{once:true})}}),{threshold:.1});
+document.querySelectorAll('main>h2,main>h3,main>p,main>ul,.grid>div').forEach(x=>seen.observe(x));
+</script>
+<script>
+Array.from('∫ΓΣπψ∂∞⎓⏚√λ⊕'.repeat(5)).forEach((t,i)=>{const e=document.createElement('span');e.textContent=t;
+e.style.cssText=`left:${(i*37)%96}%;font-size:${1.4+i%4*.6}rem;animation-duration:${18+i%5*5}s;animation-delay:-${(i*7)%38}s`;
+document.getElementById('float').append(e)});
+</script>
+<script>
+(()=>{const b=document.getElementById('menu'),n=b.parentElement;
+const set=open=>{n.classList.toggle('closed',!open);b.setAttribute('aria-expanded',open)};
+set(false);
+let mouse=false;
+b.onpointerdown=e=>mouse=e.pointerType=='mouse';
+b.onclick=e=>{set(mouse&&e.detail?true:n.classList.contains('closed'))};
+n.onpointerenter=e=>{if(e.pointerType=='mouse')set(true)};
+n.onpointerleave=e=>{if(e.pointerType=='mouse')set(false)};
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!mouse&&innerWidth<=600)set(false)}))})();
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i);
+function run(){const a=+$('ca').value,n=+$('cn').value;let K=1;for(let i=0;i<n;i++)K/=Math.hypot(1,2**-i);
+let x=K,y=0,z=a*Math.PI/180,lines='';
+for(let i=0;i<n;i++){const d=z>=0?1:-1;[x,y]=[x-d*y*2**-i,y+d*x*2**-i];z-=d*Math.atan(2**-i);
+const r=100/Math.hypot(x,y);lines+=`<line x2="${x*r}" y2="${-y*r}" stroke="var(--mark)" stroke-width="${i==n-1?2.5:1}" opacity="${.2+.8*(i+1)/n}"/>`}
+const t=a*Math.PI/180;
+$('cs').innerHTML=`<path d="M0-100A100 100 0 0 1 0 100" fill="none" stroke="var(--line)"/><line x2="${100*Math.cos(t)}" y2="${-100*Math.sin(t)}" stroke="var(--soft)" stroke-dasharray="4"/>`+lines;
+$('co').textContent=`Angle ${a}°, ${n} steps: cos ≈ ${x.toFixed(5)} (exact ${Math.cos(t).toFixed(5)}), sin ≈ ${y.toFixed(5)} (exact ${Math.sin(t).toFixed(5)})`}
+$('ca').oninput=$('cn').oninput=run;run()})();
+</script>
+<script>
+document.getElementById('cite').onclick=async e=>{const b=e.target,p=document.getElementById('bib');p.hidden=false;
+try{await navigator.clipboard.writeText(p.textContent);b.textContent='BibTeX copied'}catch(x){b.textContent='Select and copy below'}};
+</script>
+<script>
+(()=>{function view(){const on=location.hash=='#blog';
+document.body.classList.toggle('blog',on);
+document.title=on?'Blog, Abhishek TV':'Abhishek TV, electronics and mathematics';
+const t=!on&&location.hash&&document.getElementById(location.hash.slice(1));
+requestAnimationFrame(()=>t?t.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'}))}
+addEventListener('hashchange',view);if(location.hash)view()})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>if(window.renderMathInElement)renderMathInElement(document.getElementById('blogpage'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});</script>
+<script>
+(()=>{const main=document.querySelector('main'),t=document.createElement('div');t.id='pcb';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i>';main.prepend(t);
+// capacitor, resistor, chip, diode, inductor, LED, ground
+const sym=['M2 12h7M9 5v14M15 5v14M15 12h7','M1 12h4l2-5 3 10 3-10 3 10 2-5h5','M7 5h10v14H7zM2 8h5M2 16h5M17 8h5M17 16h5','M2 12h6M8 6v12l8-6zM16 6v12M16 12h6','M2 14h2a3 3 0 0 1 6 0a3 3 0 0 1 6 0a3 3 0 0 1 4 0h2','M2 15h6M8 9v12l8-6zM16 9v12M16 15h6M13 8l5-5M15 3h3v3','M12 3v9M4 12h16M7 16h10M10 20h4'];
+const heads=[...main.querySelectorAll('h2')].filter(h=>!h.closest('#blogpage'));
+const parts=heads.map((h,i)=>{const b=document.createElement('b');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${sym[i%sym.length]}"/></svg>`;t.append(b);return[h,b]});
+function draw(){const top=main.getBoundingClientRect().top,end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+const reach=end?main.offsetHeight:Math.max(0,Math.min(main.offsetHeight,innerHeight*.65-top));
+t.firstChild.style.height=reach+'px';
+parts.forEach(([h,b])=>{const y=h.getBoundingClientRect().top-top+h.offsetHeight/2;b.style.top=(y-b.offsetHeight/2)+'px';b.classList.toggle('on',reach>=y)})}
+['scroll','resize','hashchange','load','input'].forEach(e=>addEventListener(e,()=>requestAnimationFrame(draw)));
+new ResizeObserver(draw).observe(main);draw()})();
+</script>
+<script>
+(()=>{const m=new Date().getMonth(),asked=new URLSearchParams(location.search).get('season');
+const season=['snow','summer','rain'].includes(asked)?asked:(m==11||m==0)?'snow':m<5?'summer':'rain';
+const [veil,dot,dot2,fleck]={snow:['rgba(226,236,250,.3)','#fff','#c3d4ee','#fff'],summer:['rgba(255,224,130,.25)','#f6c21c','#fff0a8','#eab308'],rain:['rgba(120,142,170,.3)','#dbeafe','#8fa8c8','#8fb4e8']}[season];
+const c=document.createElement('canvas'),b=document.createElement('button');
+c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
+b.type='button';b.className='btn';b.textContent={snow:'Clear snow',summer:'Clear petals',rain:'Clear rain'}[season];b.style.cssText='position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:4';
+document.body.append(c,b);const g=c.getContext('2d');let last,width=0;
+function snow(){if(innerWidth==width)return;width=c.width=innerWidth;c.height=screen.height;
+g.globalCompositeOperation='source-over';g.fillStyle=veil;g.fillRect(0,0,c.width,c.height);
+for(let i=c.width*c.height/900;i>0;i--){g.fillStyle=Math.random()<.5?dot:dot2;g.beginPath();g.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*2.5,0,7);g.fill()}
+last=null}
+function wipe(x,y){const r=c.getBoundingClientRect(),q=[x*c.width/r.width,y*c.height/r.height];
+g.globalCompositeOperation='destination-out';g.strokeStyle='#000';g.lineCap='round';g.lineWidth=90;g.shadowBlur=20;g.shadowColor='#000';
+g.beginPath();g.moveTo(...(last||q));g.lineTo(q[0]+.1,q[1]);g.stroke();last=q}
+addEventListener('pointermove',e=>{if(e.pointerType!='touch')wipe(e.clientX,e.clientY)});
+for(const n of['touchstart','touchmove'])addEventListener(n,e=>{if(n=='touchstart')last=null;const t=e.touches[0];wipe(t.clientX,t.clientY)},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>last=null);
+const f=document.createElement('canvas'),h=f.getContext('2d');let on=true;
+f.setAttribute('aria-hidden','true');f.style.cssText=c.style.cssText;document.body.append(f);
+const P=Array.from({length:innerWidth<600?70:160},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,p:Math.random()*7}));
+function fall(t){if(!on)return;const w=f.width=f.clientWidth,H=f.height=f.clientHeight;h.fillStyle=h.strokeStyle=fleck;h.lineWidth=1.5;h.shadowColor='#5b7db1';h.shadowBlur=4;
+for(const q of P){q.y=(q.y+q.r*(season=='rain'?.006:.0007))%1;const x=q.x*w+(season=='rain'?0:Math.sin(t/900+q.p)*18),y=q.y*H;h.beginPath();
+if(season=='rain'){h.moveTo(x,y);h.lineTo(x-2,y+q.r*7);h.stroke()}
+else{if(season=='summer')h.ellipse(x,y,q.r*2,q.r*1.2,t/700+q.p,0,7);else h.arc(x,y,q.r,0,7);h.fill()}}
+requestAnimationFrame(fall)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(fall);
+b.onclick=()=>{on=false;c.remove();f.remove();b.remove()};addEventListener('resize',snow);snow()})();
+</script>
+</body>
+</html>

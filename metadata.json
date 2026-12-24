@@ -1,0 +1,6 @@
+{
+  "name": "Abhishek TV — Electronics & Mathematics",
+  "description": "Personal portfolio, research archive, interactive CORDIC lab, and mathematical notes of Abhishek TV, Electronics and Communication Engineering undergraduate at CET.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

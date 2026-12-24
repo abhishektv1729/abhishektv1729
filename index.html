@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="e02vLMnZ_JK2zDv8ncislfDUsbcQgaqdb8NzSHI5ONA" />
+    <title>Abhishek TV — Electronics &amp; Mathematics</title>
+    <meta
+      name="description"
+      content="Derive. Design. Debug. Electronics and Communication Engineering undergraduate at College of Engineering Trivandrum focusing on special functions, PCB design, FPGA hardware, and machine learning."
+    />
+    <meta property="og:title" content="Abhishek TV — Electronics &amp; Mathematics" />
+    <meta
+      property="og:description"
+      content="Derive. Design. Debug. Research papers, interactive hardware simulations, ML projects, and mathematical notes."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b162c'/%3E%3Ctext x='16' y='21' font-size='12' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%237ab3ff'%3EATV%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('atv-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+          var params = new URLSearchParams(window.location.search);
+          var askedSeason = params.get('season');
+          var month = new Date().getMonth();
+          var season =
+            askedSeason === 'snow' || askedSeason === 'summer' || askedSeason === 'rain'
+              ? askedSeason
+              : month === 11 || month === 0
+              ? 'snow'
+              : month < 5
+              ? 'summer'
+              : 'rain';
+          document.documentElement.dataset.season = season;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
